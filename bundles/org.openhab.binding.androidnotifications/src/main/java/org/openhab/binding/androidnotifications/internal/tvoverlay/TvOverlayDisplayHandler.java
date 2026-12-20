@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2010-2025 Contributors to the openHAB project
+ * Copyright (c) 2010-2026 Contributors to the openHAB project
  *
  * See the NOTICE file(s) distributed with this work for additional
  * information.
@@ -33,10 +33,10 @@ import java.util.concurrent.TimeoutException;
 
 import org.eclipse.jdt.annotation.NonNullByDefault;
 import org.eclipse.jdt.annotation.Nullable;
+import org.eclipse.jetty.client.ContentResponse;
 import org.eclipse.jetty.client.HttpClient;
-import org.eclipse.jetty.client.api.ContentResponse;
-import org.eclipse.jetty.client.api.Request;
-import org.eclipse.jetty.client.util.StringContentProvider;
+import org.eclipse.jetty.client.Request;
+import org.eclipse.jetty.client.StringRequestContent;
 import org.eclipse.jetty.http.HttpMethod;
 import org.openhab.binding.androidnotifications.internal.action.AndroidNotificationActions;
 import org.openhab.core.library.types.OnOffType;
@@ -214,12 +214,13 @@ public class TvOverlayDisplayHandler extends BaseThingHandler {
         Request request;
         String errorReason = "";
         request = httpClient.newRequest(baseUrlAndPort + url);
-        request.header("Host", config.address + ":" + config.port);
-        request.header("Connection", "Keep-Alive");
-        request.header("content-length", "0");
+        request.headers(headers -> {
+            headers.put("Host", config.address + ":" + config.port);
+            headers.put("Connection", "Keep-Alive");
+            headers.put("content-length", "0");
+        });
         request.timeout(HTTP_TIMEOUT_SECONDS, TimeUnit.SECONDS);
         request.method(HttpMethod.GET);
-
         logger.debug("Sending TV GET:{}", url);
 
         try {
@@ -245,11 +246,13 @@ public class TvOverlayDisplayHandler extends BaseThingHandler {
         Request request;
         String errorReason = "";
         request = httpClient.newRequest(baseUrlAndPort + url);
-        request.header("Host", config.address + ":" + config.port);
-        request.header("Connection", "Keep-Alive");
+        request.headers(headers -> {
+            headers.put("Host", config.address + ":" + config.port);
+            headers.put("Connection", "Keep-Alive");
+        });
         request.timeout(HTTP_TIMEOUT_SECONDS, TimeUnit.SECONDS);
         request.method(HttpMethod.POST);
-        request.content(new StringContentProvider(content), "application/json");
+        request.body(new StringRequestContent("application/json", content));
         logger.trace("Sending TV POST:{} JSON:{}", url, content);
 
         try {

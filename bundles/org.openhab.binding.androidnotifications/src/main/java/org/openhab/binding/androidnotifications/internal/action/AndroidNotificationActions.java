@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2010-2025 Contributors to the openHAB project
+ * Copyright (c) 2010-2026 Contributors to the openHAB project
  *
  * See the NOTICE file(s) distributed with this work for additional
  * information.
@@ -14,7 +14,6 @@ package org.openhab.binding.androidnotifications.internal.action;
 
 import org.eclipse.jdt.annotation.NonNullByDefault;
 import org.eclipse.jdt.annotation.Nullable;
-import org.openhab.binding.androidnotifications.internal.androidtvnotifications.AndroidTvNotificationsDisplayHandler;
 import org.openhab.binding.androidnotifications.internal.tvoverlay.TvOverlayDisplayHandler;
 import org.openhab.core.automation.annotation.ActionInput;
 import org.openhab.core.automation.annotation.RuleAction;
@@ -37,7 +36,6 @@ import org.slf4j.LoggerFactory;
 public class AndroidNotificationActions implements ThingActions {
     private final Logger logger = LoggerFactory.getLogger(getClass());
     private @Nullable TvOverlayDisplayHandler tvOverlayDisplayHandler = null;
-    private @Nullable AndroidTvNotificationsDisplayHandler androidTvNotificationsDisplayHandler = null;
 
     public static boolean sendImage(@Nullable ThingActions actions, String messageID, @Nullable String title,
             @Nullable String message, String imageURL, @Nullable String largeIcon, @Nullable String smallIcon,
@@ -136,10 +134,6 @@ public class AndroidNotificationActions implements ThingActions {
             return tvOverlayDisplayHandler.sendText(messageID, title, message, largeIcon, smallIcon, smallIconColor,
                     corner, duration);
         }
-        if (androidTvNotificationsDisplayHandler != null) {
-            return androidTvNotificationsDisplayHandler.sendText(messageID, title, message, largeIcon, smallIcon,
-                    smallIconColor, corner, duration);
-        }
         return false;
     }
 
@@ -187,10 +181,6 @@ public class AndroidNotificationActions implements ThingActions {
             return tvOverlayDisplayHandler.sendFixedNotification(messageID, messageColor, message, icon, iconColor,
                     borderColor, backgroundColor, expiration, shape, visible);
         }
-        if (androidTvNotificationsDisplayHandler != null) {
-            return androidTvNotificationsDisplayHandler.sendFixedNotification(messageID, messageColor, message, icon,
-                    iconColor, borderColor, backgroundColor, expiration, shape, visible);
-        }
         return false;
     }
 
@@ -198,8 +188,6 @@ public class AndroidNotificationActions implements ThingActions {
     public void setThingHandler(@Nullable ThingHandler handler) {
         if (handler instanceof TvOverlayDisplayHandler) {
             tvOverlayDisplayHandler = (TvOverlayDisplayHandler) handler;
-        } else if (handler instanceof AndroidTvNotificationsDisplayHandler) {
-            androidTvNotificationsDisplayHandler = (AndroidTvNotificationsDisplayHandler) handler;
         } else {
             logger.warn("Handler is not a known type");
         }
@@ -207,6 +195,6 @@ public class AndroidNotificationActions implements ThingActions {
 
     @Override
     public @Nullable ThingHandler getThingHandler() {
-        return (tvOverlayDisplayHandler == null) ? androidTvNotificationsDisplayHandler : tvOverlayDisplayHandler;
+        return tvOverlayDisplayHandler;
     }
 }

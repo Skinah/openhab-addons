@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2010-2025 Contributors to the openHAB project
+ * Copyright (c) 2010-2026 Contributors to the openHAB project
  *
  * See the NOTICE file(s) distributed with this work for additional
  * information.
@@ -17,7 +17,6 @@ import static org.openhab.binding.androidnotifications.internal.AndroidNotificat
 import org.eclipse.jdt.annotation.NonNullByDefault;
 import org.eclipse.jdt.annotation.Nullable;
 import org.eclipse.jetty.client.HttpClient;
-import org.openhab.binding.androidnotifications.internal.androidtvnotifications.AndroidTvNotificationsDisplayHandler;
 import org.openhab.binding.androidnotifications.internal.tvoverlay.TvOverlayDisplayHandler;
 import org.openhab.core.io.net.http.HttpClientFactory;
 import org.openhab.core.thing.Thing;
@@ -53,9 +52,7 @@ public class AndroidNotificationsHandlerFactory extends BaseThingHandlerFactory 
     @Override
     protected @Nullable ThingHandler createHandler(Thing thing) {
         ThingTypeUID thingTypeUID = thing.getThingTypeUID();
-        if (NFATV_DISPLAY_THING_TYPE.equals(thingTypeUID)) {
-            return new AndroidTvNotificationsDisplayHandler(thing, httpClient);
-        } else if (TV_OVERLAY_DISPLAY_THING_TYPE.equals(thingTypeUID)) {
+        if (TV_OVERLAY_DISPLAY_THING_TYPE.equals(thingTypeUID)) {
             return new TvOverlayDisplayHandler(thing, httpClient);
         }
         return null;

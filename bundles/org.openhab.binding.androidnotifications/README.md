@@ -7,17 +7,17 @@ To achieve this goal the other advantage will be that you do not need to learn t
 
 The two supported apps so far are:
 
-+ TvOverlay (working well) <https://play.google.com/store/apps/details?id=com.tabdeveloper.tvoverlay&hl=en_AU&gl=US>
+- TvOverlay (working well) <https://play.google.com/store/apps/details?id=com.tabdeveloper.tvoverlay&hl=en_AU&gl=US>
 
-+ Android TV Notifications (work in progress, only text based messages work for now) <https://play.google.com/store/apps/details?id=de.cyberdream.androidtv.notifications.google&hl=en&gl=US>
+- Android TV Notifications (work in progress, only text based messages work for now) <https://play.google.com/store/apps/details?id=de.cyberdream.androidtv.notifications.google&hl=en&gl=US>
 
 Other apps which are not yet supported, but could be are:
 
-+ PiPup <https://play.google.com/store/apps/details?id=nl.rogro82.pipup>
+- PiPup <https://play.google.com/store/apps/details?id=nl.rogro82.pipup>
 
-+ Push TV (might be cloud based and not local like the others) <https://play.google.com/store/apps/details?id=de.andreashuth.pushtv>
+- Push TV (might be cloud based and not local like the others) <https://play.google.com/store/apps/details?id=de.andreashuth.pushtv>
 
-+ Gotify This will push fully locally to phones.
+- Gotify This will push fully locally to phones.
 
 ## How to Install and Setup
 
@@ -84,50 +84,47 @@ Not yet fully documented, just use the main UI to see what is available, and rea
 The icon and imageUrl fields need some extra explaining, as the binding has extra abilities above the raw TvOverlay API.
 You can send icons and images in the following formats:
 
-+ `mdi:trash-can-outline` Any text that starts with `mdi:` will get passed on and you can send the name of any MDI icon from a [searchable website](https://pictogrammers.com/library/mdi/)
+- `mdi:trash-can-outline` Any text that starts with `mdi:` will get passed on and you can send the name of any MDI icon from a [searchable website](https://pictogrammers.com/library/mdi/)
 
-+ `https://picsum.photos/300/300` Any text with http or https will get passed on and get downloaded by the TV, so there may be a delay while the TV downloads the image.
+- `https://picsum.photos/300/300` Any text with http or https will get passed on and get downloaded by the TV, so there may be a delay while the TV downloads the image.
 
-+ `download:https://picsum.photos/300/300` If it starts with `download:` the http or https URL will get downloaded by the binding, and then passed on as base64.
+- `download:https://picsum.photos/300/300` If it starts with `download:` the http or https URL will get downloaded by the binding, and then passed on as base64.
 This can avoid a delay where the TV downloads the image which is further away from the triggering event.
 You may find this allows a camera to pass on the image of a running person before they run out of view.
 
-+ `file:/etc/openhab/icons/classic/qualityofservice-1.png` A path on mac or linux that will be sent as base64.
+- `file:/etc/openhab/icons/classic/qualityofservice-1.png` A path on mac or linux that will be sent as base64.
 
-+ `file:c:\\foo\\qualityofservice-1.png` Path for a windows locations that will be sent as base64.
+- `file:c:\\foo\\qualityofservice-1.png` Path for a windows locations that will be sent as base64.
 
 ## Actions
 
 Please read the example section below if these do not make sense to you.
 The messageID is very important as you can use it to edit a message even if it is still displaying on the TV screen.
-It can also be used to delete the message if it is still waiting in the queue. 
+It can also be used to delete the message if it is still waiting in the queue.
 
 There are 3 shorter ways to send messages, and these use the apps default settings for any of the missing options.
 There are as follows:
 
-+ boolean sendText(String messageID, @Nullable String title, String message)
+- boolean sendText(String messageID, @Nullable String title, String message)
 
-+ boolean sendImage(String messageID, @Nullable String title, @Nullable String message, String imageURL)
+- boolean sendImage(String messageID, @Nullable String title, @Nullable String message, String imageURL)
 
-+ boolean sendVideo(String messageID, @Nullable String title, @Nullable String message, String videoURL)
+- boolean sendVideo(String messageID, @Nullable String title, @Nullable String message, String videoURL)
 
 The 3 longer versions give access to all variables and any marked as `@Nullable` can have `null` sent to use the programs default setting if you do not wish to provide one.
 The down side is you will need to read the API to use these, where the shorter versions can be used easily and allow changing programs much easier.
-There are as follows:    
-        
-+ boolean sendText(String messageID, @Nullable String title, String message, @Nullable String largeIcon, @Nullable String smallIcon, @Nullable String smallIconColor,
+There are as follows:
+
+- boolean sendText(String messageID, @Nullable String title, String message, @Nullable String largeIcon, @Nullable String smallIcon, @Nullable String smallIconColor,
             @Nullable String corner, @Nullable Integer duration)
-                       
-+ boolean sendImage(String messageID, @Nullable String title, @Nullable String message, String imageURL, @Nullable String largeIcon, @Nullable String smallIcon, @Nullable String smallIconColor, @Nullable String corner, @Nullable Integer duration)            
-            
-+ boolean sendVideo(String messageID, @Nullable String title, @Nullable String message, String videoURL, @Nullable String largeIcon, @Nullable String smallIcon,
+- boolean sendImage(String messageID, @Nullable String title, @Nullable String message, String imageURL, @Nullable String largeIcon, @Nullable String smallIcon, @Nullable String smallIconColor, @Nullable String corner, @Nullable Integer duration)
+- boolean sendVideo(String messageID, @Nullable String title, @Nullable String message, String videoURL, @Nullable String largeIcon, @Nullable String smallIcon,
             @Nullable String smallIconColor, @Nullable String corner, @Nullable Integer duration)
-            
-+ boolean sendFixedNotification(String messageID, @Nullable String messageColor, @Nullable String message,
+- boolean sendFixedNotification(String messageID, @Nullable String messageColor, @Nullable String message,
             @Nullable String icon, @Nullable String iconColor, @Nullable String borderColor,
             @Nullable String backgroundColor, @Nullable Integer expiration, @Nullable String shape,
             @Nullable Boolean visible)
-            
+
 When using TvOverlay, the icons can be any of the material design icons (mdi), for example  `mdi:home-alert-outline` and `mdi:chevron-up-circle-outline` are valid strings, but many more can be selected.
 
 ## Examples
@@ -144,31 +141,31 @@ The same can be done with the full methods if you use `null` and provide no valu
 
 Most of these features have a channel that can be used.
 
-```
+```java
 getActions("androidnotifications", "androidnotifications:tvoverlaydisplay:SonyTV").sendVideo("123", "Backyard", "Movement Detected","rtsp://admin:password@192.168.4.6:554/Streaming/Channels/102?transportmode=unicast&profile=Profile_1")
 ```
 
 Download a URL locally on openHAB with the binding and then send it to the TV.
 This method reduces lag if you find someone runs through the cameras field of view before the snapshot is taken at the TV.
 
-```
+```java
 getActions("androidnotifications", "androidnotifications:tvoverlaydisplay:TheTV").sendImage("Backyard","Backyard" ,"Movement Detected","download:http://192.168.1.2:8080/ipcamera/backyard/ipcamera.jpg")
 ```
 
-```
+```java
 getActions("androidnotifications", "androidnotifications:tvoverlaydisplay:SonyTV").sendText("124", null, "Frank arrived home")
 ```
 
 Any picture files that are in your `openHAB-conf\html` folder can be used by providing the static path.
 
-```
+```java
 getActions("androidnotifications", "androidnotifications:tvoverlaydisplay:SonyTV").sendImage("125", "Temperatures", "Graph of all rooms","http://openhab:8080/static/graph.jpg")
 ```
 
 The actions will return true or false based on if they succeed.
 You can also cancel long duration messages if you save the ID for use in other rules.
 
-```
+```java
 var messageID="123"
 var result = getActions("androidnotifications", "androidnotifications:tvoverlaydisplay:SonyTV").sendText(messageID,"The garage door is open for >5 minutes", "Please close the roller door")
   if(!result){
@@ -180,11 +177,10 @@ var result = getActions("androidnotifications", "androidnotifications:tvoverlayd
 
 ## TvOverlay Fixed Notification Examples
 
-
 Advanced rule to show how you can cancel a fixed notification because the TV was turned off.
 You can remove single fixed notifications this way, or turn off the resending of all fixed notification with the config `resendFixed`.
 
-```
+```java
 var messageID="KettleBoiled"
 var result = getActions("androidnotifications", "androidnotifications:tvoverlaydisplay:TheTV").sendFixedNotification(messageID, null, null,"mdi:kettle-steam-outline","E13D3A", "EA6E6B", null, 300, "circle", true)
   if(!result){
@@ -195,7 +191,7 @@ var result = getActions("androidnotifications", "androidnotifications:tvoverlayd
 
 Display a logo of which coloured bin needs to get taken out to the street.
 
-```
+```java
 var dayYear = now.getDayOfYear
 var dayModulus = dayYear%7 //account for when year does not start on the same day of the week as today.
 var weekNumber =(dayYear-dayModulus)/7
@@ -209,12 +205,12 @@ logInfo("BinTvIconRule", "{} Weeks into the year",weekNumber)
 
 Display a warning logo that the sprinklers will be running soon to bring any washing inside.
 
-```
+```java
 getActions("androidnotifications", "androidnotifications:tvoverlaydisplay:TheTV").sendFixedNotification("SprinklerWarning", null, null,"mdi:sprinkler-variant","62B1F0", "85C3F5", null, 21600, "circle", true)
 ```
 
 Example of providing your own icon from a file on the Linux file system.
 
-```
+```java
 getActions("androidnotifications", "androidnotifications:tvoverlaydisplay:TheTV").sendFixedNotification("WhiteWifi", null, null,"file:/etc/openhab/icons/classic/qualityofservice-1.png","ffffff", null, null, 10, "circle", true)
 ```
